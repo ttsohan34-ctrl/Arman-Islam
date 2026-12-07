@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARMAN ISLAM | Official</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ min-height:100vh;
+ background:#020706;
+ color:#00ff88;
+ font-family:monospace;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:25px 0;
+ overflow-x:hidden;
+}
+
+canvas{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:-1;
+}
+
+.container{
+ width:90%;
+ max-width:420px;
+ padding:30px 22px;
+ text-align:center;
+ background:rgba(0,15,12,.91);
+ border:1px solid #00ff8870;
+ border-radius:22px;
+ box-shadow:0 0 35px #00ff8830;
+}
+
+.logo{
+ width:105px;
+ height:105px;
+ margin:auto;
+ border:2px solid #00ff88;
+ border-radius:50%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:36px;
+ font-weight:bold;
+ color:#00ff88;
+ box-shadow:0 0 25px #00ff88;
+ animation:pulse 2s infinite;
+}
+
+h1{
+ margin-top:20px;
+ font-size:27px;
+ letter-spacing:3px;
+ text-shadow:0 0 12px #00ff88;
+ animation:glitch 3s infinite;
+}
+
+.subtitle{
+ color:#80ffc1;
+ margin:12px 0 25px;
+ font-size:12px;
+}
+
+.terminal{
+ background:#00150e;
+ padding:13px;
+ border-radius:10px;
+ text-align:left;
+ font-size:12px;
+ line-height:2;
+ margin-bottom:22px;
+ border:1px solid #00ff8840;
+}
+
+.online{
+ color:#00ff88;
+}
+
+.social{
+ display:flex;
+ align-items:center;
+ gap:17px;
+ padding:15px;
+ margin:14px 0;
+ text-decoration:none;
+ color:#00ff88;
+ background:#001a12;
+ border:1px solid #00ff8860;
+ border-radius:13px;
+ transition:.3s;
+}
+
+.social:hover{
+ transform:translateY(-4px) scale(1.03);
+ background:#003522;
+ box-shadow:0 0 22px #00ff88;
+}
+
+.social img{
+ width:38px;
+ height:38px;
+ object-fit:contain;
+}
+
+.social span{
+ font-size:15px;
+ font-weight:bold;
+}
+
+footer{
+ margin-top:25px;
+ font-size:11px;
+ line-height:2;
+ color:#6bba96;
+}
+
+@keyframes pulse{
+ 50%{box-shadow:0 0 35px #00ff88}
+}
+
+@keyframes glitch{
+ 0%,90%,100%{transform:translateX(0)}
+ 92%{transform:translateX(-2px)}
+ 94%{transform:translateX(2px)}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+<div class="logo">AI</div>
+
+<h1>ARMAN ISLAM</h1>
+
+<p class="subtitle">
+[ SYSTEM ONLINE // WELCOME ]
+</p>
+
+<div class="terminal">
+&gt; Initializing system...<br>
+&gt; Profile: ARMAN ISLAM<br>
+&gt; Network: CONNECTED<br>
+&gt; Status: <span class="online">ONLINE ●</span><br>
+&gt; Access: GRANTED
+</div>
+
+<!-- TIKTOK -->
+<a class="social"
+href="https://www.tiktok.com/@armanbhai4321?_r=1&_t=ZS-9C23wvORR4Q"
+target="_blank" rel="noopener">
+<img src="https://cdn.simpleicons.org/tiktok/ffffff"
+alt="TikTok Logo">
+<span>TIKTOK PROFILE ↗</span>
+</a>
+
+<!-- FACEBOOK -->
+<a class="social"
+href="https://www.facebook.com/raihan8938"
+target="_blank" rel="noopener">
+<img src="https://cdn.simpleicons.org/facebook/1877F2"
+alt="Facebook Logo">
+<span>FACEBOOK PROFILE ↗</span>
+</a>
+
+<!-- TELEGRAM -->
+<a class="social"
+href="https://t.me/Big_lider_bangladeshi"
+target="_blank" rel="noopener">
+<img src="https://cdn.simpleicons.org/telegram/26A5E4"
+alt="Telegram Logo">
+<span>TELEGRAM CHANNEL ↗</span>
+</a>
+
+<!-- IMO -->
+<a class="social"
+href="https://s.imoim.net/9ktgxi"
+target="_blank" rel="noopener">
+<img src="https://cdn.simpleicons.org/imo/00D6C9"
+alt="IMO Logo">
+<span>IMO PROFILE ↗</span>
+</a>
+
+<footer>
+© 2026 ARMAN ISLAM<br>
+ALL RIGHTS RESERVED<br>
+<span class="online">● SYSTEM OPERATIONAL</span>
+</footer>
+
+</div>
+
+<script>
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+let drops=[];
+
+function resize(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+ drops=Array(Math.floor(canvas.width/16)).fill(1);
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+const chars="01アイウエオカキクケコ";
+
+function draw(){
+ ctx.fillStyle="rgba(0,0,0,0.09)";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ ctx.fillStyle="#00ff88";
+ ctx.font="15px monospace";
+
+ drops.forEach((y,i)=>{
+  const char=chars[Math.floor(Math.random()*chars.length)];
+  ctx.fillText(char,i*16,y*16);
+
+  if(y*16>canvas.height && Math.random()>0.975){
+   drops[i]=0;
+  }
+
+  drops[i]++;
+ });
+}
+
+setInterval(draw,45);
+</script>
+
+</body>
+</html>
